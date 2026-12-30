@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sai Vignesh B</title>
+<meta name="claude:search" content="Personal portfolio of Sai Vignesh B, an Information Technology student working in cybersecurity, data and full-stack development. Giant interactive lettering in blue, red and white stretches under the cursor, ripples when clicked and can be sliced in two. Visitors play with three project demos, then read skills, experience, education and contact details.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sai Vignesh B, B.Tech Information Technology student at VIT. Cybersecurity, data and full-stack projects: SmartMail Security Assistant, Rent Tracker and an AI disaster response system.">
+<meta property="og:title" content="Sai Vignesh B">
+<meta property="og:description" content="Cybersecurity, data and full-stack projects by an IT student at VIT.">
+<meta name="theme-color" content="#1b3be0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1b3be0;--red:#ee2b2b;--ink:#0e1020;--white:#fff;--big:Anybody,Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--white);color:var(--ink);font:400 17px/1.55 "Hanken Grotesk","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+h2,h3{font-family:var(--big);font-weight:850;font-stretch:125%;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px)}h3{font-size:clamp(28px,3.4vw,46px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pad{padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(56px,8vw,120px)}
+.blue{background:var(--blue);color:#fff}.red{background:var(--red);color:#fff}.ink{background:var(--ink);color:#fff}
+button,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 18px;border:2px solid currentColor;background:none;font-weight:700;cursor:pointer;touch-action:manipulation}
+.btn:hover,.btn[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+
+/* the type press: JS lays every letter out to fill its box */
+.press{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.press span{position:absolute;left:0;top:0;font:900 200px/1 var(--big);transform-origin:0 0;white-space:pre}
+
+/* hero */
+.hero{height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column}
+.nav{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;padding-block:10px}
+.nav a{padding:10px 0;font-weight:700;text-decoration:none}.nav a:hover{text-decoration:underline}
+.nav a:first-child{margin-right:auto}
+.hero .press{flex:1;cursor:crosshair}
+.hero .foot{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:end;padding-block:18px 24px}
+.hero .foot p:first-child{font-size:clamp(18px,2vw,24px);line-height:1.35;font-weight:500;max-width:34em}
+
+/* projects */
+.work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.work:nth-of-type(even) .toy{order:2}
+.toy{padding:clamp(20px,3.4vw,52px);min-height:min(82vh,760px);display:flex;flex-direction:column;gap:22px}
+.toy .press{flex:1;min-height:220px}
+.toy small{font-size:14px;opacity:.88}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.info{padding:clamp(32px,5vw,84px) clamp(18px,4.4vw,72px);align-self:center}
+.info .stack{margin:14px 0 24px;font-weight:700;color:var(--blue)}
+.info li{padding:12px 0;border-top:1px solid #cfd2de}
+.mail{flex:1;display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:.12em .32em;font-family:var(--big);font-size:clamp(23px,3vw,42px);line-height:1.16;min-height:400px}
+.mail span{font-variation-settings:"wdth" 88,"wght" 600;transition:font-variation-settings .55s cubic-bezier(.2,1.3,.4,1),opacity .4s,background .3s,color .3s;white-space:nowrap}
+.mail.on span{font-variation-settings:"wdth" 54,"wght" 350;opacity:.75}
+.mail.on span.hit{font-variation-settings:"wdth" 112,"wght" 850;opacity:1}
+.mail.on span.l.hit{background:var(--red);padding:0 .16em}
+.flat{width:52px;padding:0}
+.toy output{font-size:clamp(18px,1.9vw,24px);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);cursor:grab}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:stretch}
+.job .press{min-height:460px}
+.job li{padding:12px 0;border-top:1px solid #ffffff66}
+.job h2+p{margin:14px 0 26px;font-weight:700}
+
+/* skills */
+.skills{margin-top:clamp(24px,4vw,52px)}
+.skills div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px 40px;align-items:center;padding:20px 0;border-top:2px solid var(--ink)}
+.skills dt{font:800 clamp(25px,3.7vw,50px)/1.05 var(--big);font-variation-settings:"wdth" 62,"wght" 800;transition:font-variation-settings .5s cubic-bezier(.2,1.5,.4,1),color .25s}
+.skills div:hover dt{font-variation-settings:"wdth" 116,"wght" 900;color:var(--blue)}
+.skills dd{font-size:18px}
+
+/* karate */
+.cut{position:relative;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-block:clamp(16px,3vw,40px)}
+.cut b{display:block;font:900 20vw/.86 var(--big);font-stretch:150%;white-space:nowrap;width:max-content}
+.cut b+b{position:absolute;inset:0 auto auto 0}
+.cut svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cut line{stroke:#fff;stroke-width:5;opacity:0}
+.end{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.end p{font-size:clamp(19px,2.1vw,26px);line-height:1.35}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:clamp(24px,4vw,48px)}
+.edu li{border-top:6px solid var(--blue);padding-top:16px}.edu li+li{border-color:var(--ink)}
+.edu b{display:block;font-size:21px;line-height:1.25;margin-bottom:6px}
+.course{margin-top:44px;max-width:62em}
+
+/* contact */
+.mailme{display:block;text-decoration:none;color:#fff}.mailme .press{height:min(62vh,560px);cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:center;padding-block:28px 40px;font-size:19px;font-weight:700}
+.links a{padding:8px 0;overflow-wrap:anywhere}
+
+@media(max-width:820px){
+ .work,.job{grid-template-columns:minmax(0,1fr)}
+ .work:nth-of-type(even) .toy{order:0}.toy{min-height:520px}
+ .skills div,.edu{grid-template-columns:minmax(0,1fr)}
+ .job .press{min-height:380px}
+ .nav{gap:0 18px;font-size:16px}.nav a:first-child{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero blue">
+ <nav class="nav pad" aria-label="Main"><a href="#top">Sai Vignesh B</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+ <h1 class="vh" id="top">Sai Vignesh B</h1>
+ <div class="press" id="name" aria-hidden="true"></div>
+ <div class="foot pad"><p>I'm an Information Technology student at VIT, graduating in May 2027. I work across cybersecurity, data and full-stack development.</p><p>Move to push the letters. Click or tap to strike them.</p></div>
+</header>
+
+<main>
+<div id="work">
+<h2 class="vh">Projects</h2>
+<section class="work">
+ <div class="toy blue">
+  <div class="mail" id="mail"></div>
+  <div class="row" id="modes" role="group" aria-label="Extract from the message"></div>
+  <small>Sample message. Pick what to pull out of it.</small>
+ </div>
+ <div class="info"><h3>SmartMail Security Assistant</h3><p class="stack">Python, FastAPI, React, Gmail API</p>
+ <ul><li>A full-stack email security assistant, with a React dashboard and FastAPI backend for monitoring and analysing email.</li><li>Gmail API integration with authenticated access to retrieve and process messages.</li><li>Extraction of plain-text bodies, HTML content and embedded hyperlinks to support security analysis.</li><li>API endpoints that retrieve recent emails and show them in the dashboard.</li></ul></div>
+</section>
+<section class="work">
+ <div class="toy red">
+  <div class="press" id="rent" aria-hidden="true"></div>
+  <output id="sum" for="flats"></output>
+  <div class="row" id="flats" role="group" aria-label="Flats that have paid"></div>
+  <small>Sample building, ₹12,500 a flat. Press a flat to mark its rent paid.</small>
+ </div>
+ <div class="info"><h3>Rent Tracker</h3><p class="stack">React, TypeScript, Tailwind CSS, Supabase. December 2025</p>
+ <ul><li>A full-stack rent management app for tracking properties, tenants, payments and balances.</li><li>Authentication and protected dashboards using Supabase.</li><li>Create, read, update and delete workflows with relational data modelling and access control.</li><li>Analytics for collected rent, pending balances and revenue.</li></ul></div>
+</section>
+<section class="work">
+ <div class="toy ink">
+  <div class="press" id="risk" aria-hidden="true"></div>
+  <label for="shake">Turn up the risk</label>
+  <input type="range" id="shake" min="0" max="100" value="35">
+  <small>A toy for the letters. It isn't connected to the trained models.</small>
+ </div>
+ <div class="info"><h3>AI-Powered Disaster Response System</h3><p class="stack">Python, Scikit-learn, XGBoost, Random Forest</p>
+ <ul><li>Machine learning models for disaster-risk analysis, built on numerical datasets and structured data pipelines.</li><li>Preprocessing, feature handling, training and evaluation across several algorithms.</li><li>Random Forest, Gradient Boosting, Logistic Regression, KNN and XGBoost for predictive analysis.</li><li>Evaluated on accuracy, precision, recall, F1-score, MAE, MSE, RMSE and R².</li></ul></div>
+</section>
+</div>
+
+<section class="band pad blue" id="experience"><div class="job">
+ <div><h2>Data Analyst Intern, Hinisys</h2><p>June to July 2025, Chennai</p>
+ <ul><li>Built an automated ETL workflow connecting Google Forms, Python APIs, SQL and Power BI.</li><li>Built Power BI dashboards to monitor operational metrics and support decisions.</li><li>Wrote and optimised SQL queries to extract, validate and analyse relational data.</li><li>Cleaned, validated and preprocessed data with Python, Pandas, NumPy and Excel.</li><li>Automated recurring data workflows for more consistent, reliable and efficient reporting.</li></ul></div>
+ <div class="press" id="etl" role="img" aria-label="Data moving from Google Forms to Python APIs to SQL to Power BI"></div>
+</div></section>
+
+<section class="band pad" id="skills"><h2>Skills</h2><dl class="skills">
+ <div><dt>Cybersecurity</dt><dd>SOC operations, SIEM concepts, security monitoring, incident detection, incident response fundamentals, vulnerability assessment, network security</dd></div>
+ <div><dt>Networking</dt><dd>TCP/IP, OSI model, IPv4, CIDR, subnetting, DNS, DHCP, HTTP/HTTPS, ports and protocols, network troubleshooting</dd></div>
+ <div><dt>Security tools</dt><dd>Kali Linux, Nmap, Nikto, Wireshark, Linux networking utilities</dd></div>
+ <div><dt>Programming</dt><dd>Python, Java, C, JavaScript, SQL, HTML/CSS</dd></div>
+ <div><dt>Frameworks</dt><dd>React, TensorFlow, Keras, Pandas, NumPy</dd></div>
+ <div><dt>Data and tools</dt><dd>Supabase (PostgreSQL), MySQL, GitHub, Power BI, Google Cloud Platform, VS Code</dd></div>
+</dl></section>
+
+<section class="band pad red" id="karate"><h2 style="font-size:clamp(27px,5vw,60px)">I&nbsp;represented</h2>
+ <div class="cut" id="cut"><b>INDIA</b><b aria-hidden="true">INDIA</b><svg aria-hidden="true"><line id="slash"/></svg></div>
+ <div class="end"><p>Team Leader, International Karate Championship.<br>Drag across the word to cut it.</p><button class="btn" id="strike" type="button">Strike</button></div>
+</section>
+
+<section class="band pad" id="education"><h2>Education</h2>
+ <ul class="edu"><li><b>B.Tech in Information Technology</b>VIT University, Vellore<br>August 2023 to May 2027</li><li><b>Class XII</b>SBOA Matriculation Higher Secondary School, Chennai<br>July 2021 to May 2023</li><li><b>Class X</b>SBOA School and Junior College, Chennai<br>July 2009 to May 2021</li></ul>
+ <p class="course"><b>Relevant coursework:</b> Computer Networks, Cybersecurity Fundamentals, Network Security, Operating Systems, Database Management Systems, Cloud Computing, Data Structures and Algorithms.</p>
+</section>
+</main>
+
+<footer class="blue" id="contact"><h2 class="vh">Contact</h2>
+ <a class="mailme" href="mailto:saivigneshh05@gmail.com" aria-label="Email me"><div class="press" id="hello" aria-hidden="true"></div></a>
+ <div class="links pad"><a href="mailto:saivigneshh05@gmail.com">saivigneshh05@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button><a href="tel:+919499954166">+91 94999 54166</a><a href="https://github.com/vignxshhh">GitHub</a><a href="https://www.linkedin.com/in/saivignesh2005">LinkedIn</a></div>
+</footer>
+
+<script>{
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), S=200, STOPS=[50,100,150];
+const presses=[]; let adv={}, cap=0, capTop=0;
+
+/* Learn how wide every letter is at three widths, so a target width can be met by the font itself first. */
+function learn(){
+  adv={}; const p=document.createElement('div'); p.className='press'; p.style.cssText='position:absolute;visibility:hidden;width:9px;height:9px';
+  document.body.append(p);
+  const jobs=[...new Set(presses.flatMap(o=>o.rows.join('').split('')))].flatMap(c=>STOPS.map(v=>{const s=document.createElement('span');s.textContent=c;s.style.fontVariationSettings=`"wdth" ${v},"wght" 900`;p.append(s);return[c,s]}));
+  for(const[c,s]of jobs)(adv[c]??=[]).push(s.offsetWidth||1);
+  p.remove();
+  const x=document.createElement('canvas').getContext('2d'); x.font=`900 ${S}px Anybody,Impact,sans-serif`;
+  const m=x.measureText('H'),A=m.fontBoundingBoxAscent,D=m.fontBoundingBoxDescent;
+  cap=m.actualBoundingBoxAscent; capTop=(S-A-D)/2+A-cap;
+}
+function solve(c,want){                    // width wanted at size S -> [axis value, real advance]
+  const a=adv[c];
+  if(want<=a[0])return[50,a[0]]; if(want>=a[2])return[150,a[2]];
+  const i=want<a[1]?0:1,k=(want-a[i])/((a[i+1]-a[i])||1),v=Math.round(STOPS[i]+50*k);
+  return[v,a[i]+(a[i+1]-a[i])*(v-STOPS[i])/50];
+}
+function Press(el,rows,opt={}){
+  const o={el,rows,opt,seen:false,px:.5,py:.5,tx:.5,ty:.5,over:false,hits:[],W:0,H:0,
+    cells:rows.map((r,ri)=>[...r].map((c,i)=>{const s=document.createElement('span');s.textContent=c;if(opt.color)s.style.color=opt.color(i,ri);el.append(s);return{c,s,v:0,w:1}})),hs:rows.map(()=>1)};
+  const at=e=>{const b=el.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+  el.addEventListener('pointermove',e=>{[o.tx,o.ty]=at(e);o.over=true});
+  el.addEventListener('pointerleave',()=>o.over=false);
+  el.addEventListener('pointerdown',e=>{const[x,y]=at(e);o.hits.push({x,y,t:performance.now()});o.hits=o.hits.slice(-4)});
+  new ResizeObserver(()=>{o.W=el.clientWidth;o.H=el.clientHeight;if(cap)draw(o,performance.now())}).observe(el);
+  new IntersectionObserver(([e])=>{o.seen=e.isIntersecting;if(o.seen)go()}).observe(el);
+  presses.push(o); return o;
+}
+function draw(o,t){
+  const{W,H,opt}=o; if(!W||!H)return; const T=still?0:t/1000,g=Math.max(5,Math.min(W,H)*.014),ease=still?1:.13;
+  if(!o.over&&!still){o.tx=.5+.42*Math.sin(T*.7);o.ty=.5+.4*Math.sin(T*.47+1)}
+  if(still){o.px=.3;o.py=.4}else{o.px+=(o.tx-o.px)*.12;o.py+=(o.ty-o.py)*.12}
+  o.hits=o.hits.filter(h=>t-h.t<1900);
+  const n=o.rows.length,rw=o.rows.map((_,r)=>opt.row?opt.row(r,T,o):n<2?1:.55+1.1*Math.exp(-(((r+.5)/n-o.py)**2)/.09));
+  rw.forEach((v,r)=>o.hs[r]+=(v-o.hs[r])*ease);
+  const hsum=o.hs.reduce((a,b)=>a+b),free=H-g*(n+1); let y=g;
+  o.cells.forEach((cells,r)=>{
+    const h=free*o.hs[r]/hsum,sy=h/cap,L=cells.length;
+    cells.forEach((k,i)=>{
+      const x=(i+.5)/L; let w=opt.letter?opt.letter(i,r,T,o):.42+1.7*Math.exp(-((x-o.px)**2)/.03)*Math.exp(-(((r+.5)/n-o.py)**2)/.5);
+      k.dy=0;k.rot=0;
+      if(!still)for(const q of o.hits){const p=(t-q.t)/1000-Math.hypot(x-q.x,((r+.5)/n-q.y)*.6)*.55;if(p>0){const f=Math.exp(-3.2*p)*Math.sin(p*17);w+=f*1.3;k.dy+=f*h*.09;k.rot+=f*7*(x<q.x?-1:1)}}
+      if(k.c===' ')w=opt.space??.22;if(k.c==='I'&&!opt.letter)w*=.5; k.w+=(Math.max(w,opt.min??.16)-k.w)*(still?1:.24);
+    });
+    const sum=cells.reduce((a,k)=>a+k.w,0),fw=W-2*g; let X=g;
+    cells.forEach((k,i)=>{
+      const cw=fw*k.w/sum,[v,a]=solve(k.c,cw/sy),j=opt.jit&&!still?opt.jit(i,T):[0,0,0];
+      if(v!==k.v){k.v=v;k.s.style.fontVariationSettings=`"wdth" ${v},"wght" 900`}
+      k.s.style.transform=`translate(${(X+j[0]).toFixed(1)}px,${(y+k.dy+j[1]).toFixed(1)}px) rotate(${(k.rot+j[2]).toFixed(2)}deg) scale(${(cw/a).toFixed(4)},${sy.toFixed(4)}) translateY(${-capTop}px)`;
+      X+=cw;
+    }); y+=h+g;
+  });
+}
+let raf=0;
+function go(){if(!raf&&cap&&!still)raf=requestAnimationFrame(tick)}
+function tick(t){raf=0;const live=presses.filter(o=>o.seen);live.forEach(o=>draw(o,t));if(live.length)go()}
+const paint=o=>{if(still&&cap)draw(o,0)};
+
+Press($('name'),['SAI','VIGNESH']);
+Press($('hello'),['EMAIL','ME']);
+
+/* Mail: pull one kind of content out of the message */
+const MSG=[['t','Hi Sai,'],['h','<p>'],['t','your parcel is waiting.'],['t','Confirm your address at'],['h','<a href>'],['l','parcel.example/pay'],['h','</a>'],['t','before Friday.'],['h','<b>'],['t','Not yours?'],['h','</b>'],['l','stop.example'],['h','</p>']];
+for(const[k,s]of MSG)for(const w of k==='t'?s.split(' '):[s]){const e=document.createElement('span');e.className=k;e.textContent=w;$('mail').append(e)}
+const MODES=[['','Whole message'],['t','Plain text'],['h','HTML'],['l','Links']];
+function mode(m){$('mail').classList.toggle('on',!!m);for(const s of $('mail').children)s.classList.toggle('hit',s.classList.contains(m||'-'));[...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',MODES[i][0]===m))}
+MODES.forEach(([m,label],i)=>{const b=document.createElement('button');b.className='btn';b.type='button';b.id='mode'+i;b.textContent=label;b.onclick=()=>mode(m);$('modes').append(b)});
+mode('l');
+
+/* Rent: the words are the chart */
+const paid=[1,1,1,0,1,1,0,1],inr=n=>'₹'+n.toLocaleString('en-IN');
+const share=()=>paid.reduce((a,b)=>a+b)/paid.length;
+const rent=Press($('rent'),['PAID DUE'],{min:.012,space:.3,color:i=>i<4?'#fff':'#0e1020',letter:i=>i<4?share()/4*7:(1-share())/3*7});
+function total(){const n=paid.reduce((a,b)=>a+b);$('sum').textContent=`${inr(n*12500)} collected, ${inr((8-n)*12500)} pending`;paint(rent)}
+paid.forEach((v,i)=>{const b=document.createElement('button');b.className='btn flat';b.type='button';b.id='flat'+i;b.textContent=(i<4?'A':'B')+(i%4+1);b.setAttribute('aria-pressed',!!v);b.onclick=()=>{paid[i]^=1;b.setAttribute('aria-pressed',!!paid[i]);total()};$('flats').append(b)});
+total();
+
+/* Risk: shake the letters */
+const level=()=>(+$('shake').value/100)**1.6;
+Press($('risk'),['RISK'],{letter:(i,r,T)=>1+level()*.9*Math.sin(T*(9+i*2.3)+i*2),
+  jit:(i,T)=>{const a=level()*26;return[a*Math.sin(T*31+i*9),a*Math.sin(T*37+i*5),a*.35*Math.sin(T*23+i*7)]},color:i=>i===1?'#ee2b2b':'#fff'});
+
+/* ETL: a pulse moves through the four stages; the pointer can hold one open */
+Press($('etl'),['GOOGLE FORMS','PYTHON APIS','SQL','POWER BI'],{row:(r,T,o)=>{const at=o.over?clamp(Math.floor(o.ty*4),0,3):Math.floor(T*.8)%4;return r===at?2.5:.7}});
+
+/* Karate: cut the word along the line you draw */
+const cut=$('cut'),[top_,bot]=cut.querySelectorAll('b'),line=$('slash'); let from=null;
+function fit(){top_.style.fontSize=bot.style.fontSize='100px';const s=cut.clientWidth/top_.offsetWidth*100;top_.style.fontSize=bot.style.fontSize=s+'px'}
+new ResizeObserver(fit).observe(cut);
+function slice(x1,y1,x2,y2){
+  const d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d,nx=-uy,ny=ux,R=4000;
+  const half=s=>'polygon('+[[-1,0],[1,0],[1,1],[-1,1]].map(([a,b])=>`${x1+ux*R*a+nx*R*b*s}px ${y1+uy*R*a+ny*R*b*s}px`).join()+')';
+  const k=cut.clientHeight*.16;
+  [[top_,-1],[bot,1]].forEach(([e,s])=>{e.getAnimations().forEach(a=>a.cancel());
+    const c=half(s),off=`translate(${s*(nx*k+ux*k*.8)}px,${s*(ny*k+uy*k*.8)}px)`;
+    e.animate([{clipPath:c,transform:'none',easing:'cubic-bezier(.1,.9,.2,1)'},{clipPath:c,transform:off,offset:.22},{clipPath:c,transform:off,offset:.72,easing:'cubic-bezier(.6,0,.2,1)'},{clipPath:c,transform:'none'}],{duration:still?1:1700})});
+  for(const[a,v]of Object.entries({x1:x1-ux*R,y1:y1-uy*R,x2:x2+ux*R,y2:y2+uy*R}))line.setAttribute(a,v);
+  if(!still)line.animate([{opacity:1},{opacity:0}],{duration:260});
+}
+const spot=e=>{const b=cut.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+const auto=(x,y)=>{const a=(Math.random()<.5?-1:1)*(.15+Math.random()*.45);slice(x,y,x+Math.cos(a)*99,y+Math.sin(a)*99)};
+cut.addEventListener('pointerdown',e=>{from=spot(e)});
+addEventListener('pointerup',e=>{if(!from)return;const p=spot(e),f=from;from=null;Math.hypot(p[0]-f[0],p[1]-f[1])>24?slice(...f,...p):auto(...f)});
+addEventListener('pointercancel',()=>from=null);
+$('strike').onclick=()=>auto(cut.clientWidth*(.3+Math.random()*.4),cut.clientHeight/2);
+
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('saivigneshh05@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address to copy'}setTimeout(()=>b.textContent='Copy email',2000)};
+
+function start(){learn();fit();presses.forEach(o=>{o.W=o.el.clientWidth;o.H=o.el.clientHeight;draw(o,performance.now())});go()}
+start();
+Promise.all([50,100,150].map(w=>document.fonts.load(`900 200px Anybody`,'SAIVGNEH'))).then(start,()=>{});
+document.fonts.ready.then(start);
+}</script>
+</body>
+</html>
